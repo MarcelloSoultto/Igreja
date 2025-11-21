@@ -5,79 +5,46 @@
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <title>SÃO PEDRO</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <header>COMUNIDADE SÃO PEDRO</header>
     <link rel='stylesheet' type='text/css' media='screen' href='stylesheet.css'>
-    <script src='main.js'></script>
 </head>
 <body>
-    <nav class="navigation-menu">
+    <header class="site-header">
+        <div class="header-inner">
+            <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+                ☰
+            </button>
+            <a href="index.html" class="brand">COMUNIDADE SÃO PEDRO</a>
+        </div>
+    </header>
+
+    <nav id="main-nav" class="navigation-menu" aria-label="Menu principal">
         <ul>
             <li><a href="padroeiro.html">Nosso Padroeiro</a></li>
-            <li><a href="pastoral.html">Nossas Pastorais</a></li>
+            <li class="has-submenu">
+                <button class="submenu-toggle" aria-expanded="false" aria-haspopup="true">Nossas Pastorais ▾</button>
+                <ul class="submenu" aria-label="submenu pastorais">
+                    <li><a href="pastoral.html#juventude">Juventude</a></li>
+                    <li><a href="pastoral.html#familia">Pastoral Familiar</a></li>
+                    <li><a href="pastoral.html#musical">Pastoral Musical</a></li>
+                </ul>
+            </li>
             <li><a href="avisos.html">Nosso Avisos</a></li>
         </ul>
-    <div class="image-container">
-    <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxcN_nAIAp6eYBQvjNil2BQkZxUPYIPDNcd0YoneZLbPsT6Ytn96THF3n4EhDWISUnn1GYTAmNWFBed1o65HzXXsyjnpKcH-58yPXzbqy8ARhki0RpWb66bEcgfQIaYC9CaVg0oxg=s680-w680-h510-rw" alt="São Pedro">
-    </div>
+    </nav>
 
-    <!-- áudio de fundo -->
-    <audio id="bg-audio" src="audio/A Barca _ Eliana Ribeiro.mp3" preload="auto" loop></audio>
+    <main>
+        <div class="image-container">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxcN_nAIAp6eYBQvjNil2BQkZxUPYIPDNcd0YoneZLbPsT6Ytn96THF3n4EhDWISUnn1GYTAmNWFBed1o65HzXXsyjnpKcH-58yPXzbqy8ARhki0RpWb66bEcgfQIaYC9CaVg0oxg=s680-w680-h510-rw" alt="São Pedro">
+        </div>
+    </main>
 
-    <!-- overlay de ativação caso autoplay seja bloqueado -->
+    <!-- player YouTube (background, inicia mutado) -->
+    <div id="yt-player" class="yt-player" aria-hidden="true"></div>
+
+    <!-- overlay para ativar áudio (visível quando autoplay é bloqueado) -->
     <div id="audio-overlay" class="audio-overlay" aria-hidden="true" style="display:none;">
-        <button id="audio-play-btn" class="audio-play-btn" aria-label="Ativar música">► Ouvir música</button>
+        <button id="audio-play-btn" class="audio-play-btn" aria-label="Ativar áudio">► Ouvir música</button>
     </div>
-
-    <!-- script que tenta tocar e exibe botão se necessário -->
-    <script>
-    (function(){
-        const audio = document.getElementById('bg-audio');
-        const ov = document.getElementById('audio-overlay');
-        const btn = document.getElementById('audio-play-btn');
-
-        audio.volume = 0.6;
-
-        function showOverlay(){ if (ov) ov.style.display = 'flex'; }
-        function hideOverlay(){ if (ov) ov.style.display = 'none'; }
-
-        // tenta autoplay; se falhar mostra overlay
-        audio.play().then(()=> {
-            if (ov) ov.style.display = 'none';
-        }).catch(()=> {
-            showOverlay();
-
-            if (btn) {
-                // evitar que o clique no botão "propague" para o overlay
-                btn.addEventListener('click', function handler(e){
-                    e.stopPropagation();
-                    audio.play().catch(()=>{}); // tenta novamente
-                    hideOverlay();
-                    btn.removeEventListener('click', handler);
-                });
-            }
-
-            if (ov) {
-                // clicar fora do botão (no próprio overlay) fecha e segue sem áudio
-                const overlayClickHandler = function(e){
-                    // se clicar diretamente no overlay (ou em qualquer área fora do botão) fecha
-                    hideOverlay();
-                    ov.removeEventListener('click', overlayClickHandler);
-                };
-                ov.addEventListener('click', overlayClickHandler);
-
-                // permitir também fechar com Esc
-                const escHandler = function(e){
-                    if (e.key === 'Escape') {
-                        hideOverlay();
-                        document.removeEventListener('keydown', escHandler);
-                        if (ov) ov.removeEventListener('click', overlayClickHandler);
-                    }
-                };
-                document.addEventListener('keydown', escHandler);
-            }
-        });
-    })();
-    </script>
 
     <footer class="rodape">
         <div class="footer-content">
@@ -88,12 +55,14 @@
             </div>
             <div class="social">
                 <h3>Contatos</h3>
-                <a class="social-link whatsapp" href="" target="_blank" rel="noopener">📲 WhatsApp</a>
+                <a class="social-link whatsapp" href="https://wa.me/5511XXXXXXXX" target="_blank" rel="noopener">📲 WhatsApp</a>
                 <a class="social-link facebook" href="https://www.facebook.com/Igreja.S.Pedro/?locale=pt_BR" target="_blank" rel="noopener">🔵 Facebook</a>
                 <a class="social-link instagram" href="https://www.instagram.com/igreja.s.pedro/" target="_blank" rel="noopener">📸 Instagram</a>
             </div>
         </div>
         <p class="copyright">© 2025 Comunidade São Pedro — Todos os direitos reservados</p>
     </footer>
+
+    <script src="index.js"></script>
 </body>
 </html>

@@ -1,112 +1,129 @@
+/* base mobile-first */
+:root{
+    --bg:#f0f8ff;
+    --accent:#285AEB;
+    --muted:#f5f8ff;
+    --text:#222;
+}
 body {
-    background-color: #f0f8ff;
+    background-color: var(--bg);
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
 }
-.image-container {
-    text-align: center;
-    margin-top: 20px;
-    background-attachment: scroll;
-    opacity: 0.7;
+.site-header{
+    background:#ffffff;
+    border-bottom:4px solid var(--muted);
+    position:sticky;
+    top:0;
+    z-index:40;
 }
-header {
-    text-align: center;
-    font-size: 36px;
-    font-weight: bold;
-    margin-top: 20px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-}
-.navigation-menu li, .navigation-menu ul {
-    list-style-type: none;
-    text-decoration: none;
-    margin: 5px;
-    padding: 5px;
-    overflow: hidden;
-    background-color: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 20px;
-}
-.navigation-menu a {
-    text-decoration: none;
-    color: inherit; /* opcional: mantém a cor do texto do container */
-}
-.rodape {
-    text-align: left;
-    font-size: 16px;
-    margin-top: 30px;
-    font-family: 'Arial', sans-serif;
-    background-color: #ffffff;
-    padding: 20px;
-    border-top: 4px solid #e9eef8;
-    color: #222;
-}
-.footer-content{
+.header-inner{
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    gap:20px;
-    flex-wrap:wrap;
+    gap:12px;
+    padding:12px 16px;
     max-width:1100px;
     margin:0 auto;
 }
-.footer-content .contact h3,
-.footer-content .social h3{
-    margin:0 0 8px 0;
+.brand{
+    font-weight:700;
     font-size:18px;
+    text-decoration:none;
+    color:inherit;
+}
+.nav-toggle{
+    background:transparent;
+    border:0;
+    font-size:22px;
+    padding:10px;
+    border-radius:8px;
+    cursor:pointer;
+    line-height:1;
+}
+.navigation-menu{
+    background:#fff;
+    width:100%;
+    border-bottom:1px solid var(--muted);
+}
+.navigation-menu ul{
+    list-style:none;
+    margin:0;
+    padding:8px 12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.navigation-menu a,
+.navigation-menu .submenu-toggle{
+    display:block;
+    padding:12px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    color:inherit;
+    font-size:16px;
+    width:100%;
+    text-align:left;
+}
+.navigation-menu a:active,
+.navigation-menu .submenu-toggle:active { transform:translateY(1px); }
+.has-submenu .submenu{
+    display:none;
+    padding-left:8px;
+    margin-top:6px;
+}
+.has-submenu.open .submenu{
+    display:block;
+}
+
+/* submenu items */
+.submenu a{
+    padding:10px 12px;
+    font-size:15px;
+    background:transparent;
+}
+
+/* footer */
+.rodape{
+    background:#fff;
+    padding:18px 14px;
+    margin-top:20px;
+    border-top:4px solid var(--muted);
+}
+.footer-content{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    max-width:1100px;
+    margin:0 auto;
 }
 .social-link{
     display:inline-block;
-    margin:6px 8px 6px 0;
-    padding:8px 12px;
+    margin-right:8px;
+    padding:8px 10px;
     border-radius:8px;
-    text-decoration:none;
     color:#fff;
+    text-decoration:none;
     font-weight:600;
-    transition:transform .15s ease, box-shadow .15s ease;
+    font-size:14px;
 }
 .social-link.whatsapp{ background:#25D366; }
 .social-link.facebook{ background:#3b5998; }
 .social-link.instagram{
     background: radial-gradient(circle at 30% 30%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-    color:#fff;
 }
-.social-link:hover{ transform:translateY(-4px); box-shadow:0 8px 20px rgba(0,0,0,0.12); }
-@media (max-width:600px){
-    .footer-content{ flex-direction:column; align-items:flex-start; padding-bottom:8px; }
-    .rodape{ text-align:left; }
-}
-.pedro-image {
 
-    border-radius: 10px;
-    box-shadow: black;
-    margin-top: 20px;
-    padding: 20px;
-    text-align: center;
-}
-.pedro-image:hover {
-    transform: scale(1.05);
-    transition: transform 0.3s ease;
-}
-.pedro{
-    color: #000000;
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 15px;
-    text-align: center;
-}
-/* overlay para ativar o áudio se autoplay for bloqueado */
+/* overlay para ativar o áudio */
 .audio-overlay{
     position:fixed;
     inset:0;
-    display:none; /* mostrado via JS quando necessário */
+    display:none;
     align-items:center;
     justify-content:center;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.45);
     z-index:9999;
-    gap:12px;
     padding:20px;
 }
 .audio-play-btn{
@@ -119,7 +136,50 @@ header {
     cursor:pointer;
     box-shadow:0 6px 18px rgba(0,0,0,0.18);
 }
-.audio-play-btn:hover{ transform:translateY(-3px); }
-@media (max-width:600px){
-    .audio-play-btn{ width:90%; font-size:16px; }
+
+/* YouTube player escondido (background) */
+.yt-player { 
+    position: absolute;
+    width: 0; 
+    height: 0; 
+    overflow: hidden;
+    left: -9999px;
+}
+
+/* desktop: mostrar menu horizontal com hover no submenu */
+@media (min-width:800px){
+    .header-inner{ padding:18px 24px; }
+    .brand{ font-size:22px; }
+    .navigation-menu{ background:transparent; border-bottom:0; }
+    .navigation-menu ul{ flex-direction:row; align-items:center; gap:12px; padding:12px 0; }
+    .navigation-menu a, .navigation-menu .submenu-toggle{ padding:8px 12px; font-size:16px; }
+    .nav-toggle{ display:none; }
+
+    /* submenu absoluto com animação */
+    .has-submenu{ position:relative; }
+    .submenu{
+        position:absolute;
+        top:100%;
+        left:0;
+        min-width:200px;
+        background:#fff;
+        border:1px solid var(--muted);
+        box-shadow:0 8px 20px rgba(0,0,0,0.06);
+        padding:8px 0;
+        border-radius:8px;
+        display:none;
+        opacity:0;
+        transform:translateY(-6px);
+        transition:opacity .18s ease, transform .18s ease;
+        z-index:50;
+    }
+    .has-submenu:hover .submenu,
+    .has-submenu:focus-within .submenu,
+    .has-submenu.open .submenu{
+        display:block;
+        opacity:1;
+        transform:translateY(0);
+    }
+    .submenu a{ padding:8px 14px; }
+    .footer-content{ flex-direction:row; justify-content:space-between; align-items:center; }
 }
