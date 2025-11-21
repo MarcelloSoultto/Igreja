@@ -183,3 +183,39 @@ body {
     .submenu a{ padding:8px 14px; }
     .footer-content{ flex-direction:row; justify-content:space-between; align-items:center; }
 }
+
+/* garantir containers fluidos */
+.header-inner,
+.footer-content,
+main,
+.navigation-menu {
+    max-width:1100px;
+    width:100%;
+    box-sizing:border-box;
+    margin:0 auto;
+    padding-inline:16px;
+}
+
+/* imagens responsivas */
+img, .image-container img, .pedro-image img {
+    max-width:100%;
+    height:auto;
+    display:block;
+}
+
+/* evitar overflow/zoom causado por min-width/width fixos */
+* { box-sizing: border-box; }
+html, body { width:100%; }
+
+/* fontes legíveis no mobile */
+html { font-size:16px; }
+body { -webkit-text-size-adjust:100%; }
+
+/* nav mobile: largura 100% e alvos maiores */
+.navigation-menu ul { padding:8px 0; gap:12px; }
+.navigation-menu a, .navigation-menu .submenu-toggle { padding:14px 16px; font-size:18px; }
+
+/* evitar regras antigas que forcem escala (procure por initial-scale:0 ou transform:scale em seus arquivos e remova) */
+@media (min-width:1100px){
+    /* regras desktop já existentes (mantê-las) */
+}
